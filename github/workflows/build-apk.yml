@@ -1,0 +1,21 @@
+name: Bongkar ZIP ke Repo
+on:
+  workflow_dispatch:
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip cashflow.zip ke repo
+        run: |
+          unzip -o cashflow.zip
+          if [ -d "cashflow" ]; then cp -r cashflow/* ./; fi
+          ls -la
+          rm -f cashflow.zip
+          rm -rf .github/workflows/build-apk.yml
+      - name: Simpan hasil bongkaran ke repo
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Bongkar source code CASHFLOW"
